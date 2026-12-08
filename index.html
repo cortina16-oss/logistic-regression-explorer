@@ -102,6 +102,8 @@ svg text{font-family:"Public Sans",system-ui,sans-serif;fill:var(--muted);font-s
 .prose p{margin:0 0 10px}
 .prose ol,.prose ul{margin:6px 0 10px;padding-left:1.3em}
 .prose li{margin:0 0 10px}
+.refs p{padding-left:2em;text-indent:-2em;font-size:.92rem;overflow-wrap:anywhere}
+.refs a{color:var(--accent)}
 .def{font-size:.86rem;color:var(--muted);margin:2px 0 0 1.2em;max-width:72ch}
 .def:empty{display:none}
 .btn[aria-pressed="true"]{background:var(--accent);color:var(--panel);border-color:var(--accent);font-weight:600}
@@ -392,6 +394,12 @@ table.small{font-size:.82rem}
           <p class="hint" id="od-dl-msg" aria-live="polite"></p>
           <div id="od-results"></div>
         </div>
+      </section>
+      <section class="panel prose refs" aria-labelledby="h-refs">
+        <h2 id="h-refs">References</h2>
+<p>Cox, D. R., &amp; Snell, E. J. (1989). <i>Analysis of binary data</i> (2nd ed.). Chapman and Hall.</p>
+<p>McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), <i>Frontiers in econometrics</i> (pp. 105–142). Academic Press.</p>
+<p>Nagelkerke, N. J. D. (1991). A note on a general definition of the coefficient of determination. <i>Biometrika, 78</i>(3), 691–692. <a href="https://doi.org/10.1093/biomet/78.3.691" target="_blank" rel="noopener">https://doi.org/10.1093/biomet/78.3.691</a></p>
       </section>
     </main>
   </div>
@@ -692,7 +700,7 @@ table.small{font-size:.82rem}
     $("fit-intro").innerHTML=
       `<p><strong>How overall fit is judged.</strong> Logistic regression has no sums of squares, so it has no R² in the OLS sense. Fit is judged instead by the <strong>likelihood</strong>: the probability of observing exactly these 0s and 1s if the model’s predicted probabilities were true. This likelihood is found by multiplying together, across all cases, the probability the model assigns to each case’s actual outcome: the predicted probability that ${YN} = 1 for a case with ${YN} = 1, and 1 minus that probability for a case with ${YN} = 0. Multiplying many numbers (n = ${n} in this case) below 1 produces an extremely small number${ok?` (${sci(L.ll)} for these data)`:""}, so the likelihood is reported as <strong>−2LL</strong>, minus two times its natural log. Smaller values mean better fit; −2LL would be 0 only if every case were predicted perfectly.</p>`+
       `<ul><li><strong>Likelihood-ratio χ².</strong> The −2LL for a model with no predictor, which predicts the overall proportion of 1s for everyone, minus the −2LL for the model with ${XN}. If ${XN} is unrelated to ${YN} in the population, this difference approximately follows a χ² distribution with degrees of freedom equal to the number of predictors added (here, 1). It tests whether the predictors improve prediction, the role the F test plays in OLS.</li>`+
-      `<li><strong>Pseudo R².</strong> Several indices mimic R² by comparing the two −2LL values. McFadden’s R² is the proportional reduction in −2LL. Cox &amp; Snell’s R² is based on the likelihood ratio, but its maximum is below 1 even for a perfect model, so Nagelkerke’s R² rescales it to reach 1. None of them is a proportion of variance explained, and they can differ considerably, so a value should be compared only with the same index for other models, not with an OLS R².</li>`+
+      `<li><strong>Pseudo R².</strong> Several indices mimic R² by comparing the two −2LL values. McFadden’s (1974) R² is the proportional reduction in −2LL. Cox and Snell’s (1989) R² is based on the likelihood ratio, but its maximum is below 1 even for a perfect model, so Nagelkerke’s (1991) R² rescales it to reach 1. None of them is a proportion of variance explained, and they can differ considerably, so a value should be compared only with the same index for other models, not with an OLS R².</li>`+
       `<li><strong>AIC</strong> (Akaike’s information criterion) is −2LL plus 2 times the number of estimated parameters. The penalty discourages adding predictors that improve fit only trivially. AIC has no meaning on its own; it is used to compare models of the same cases, and smaller is better.</li>`+
       `<li><strong>AUC</strong> (the area under the ROC curve, also called the c statistic) measures how well the predicted probabilities separate the two groups: it is the probability that a randomly chosen case with ${YN} = 1 has a higher predicted probability than a randomly chosen case with ${YN} = 0, with ties counting half. It runs from .5 (no better than chance) to 1 (perfect separation). A common rule of thumb treats .70 to .80 as acceptable, .80 to .90 as excellent, and .90 or more as outstanding.</li></ul>`;
     // ----- results tables -----
